@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f2ef">
+  <meta name="description" content="Маникюр и педикюр у мастера Томары. Опыт более 20 лет. Запись по телефону и в мессенджерах.">
+  <title>Tomara — маникюр и педикюр</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8f2ef;
+      --paper: #fffaf7;
+      --ink: #332725;
+      --muted: #806f69;
+      --rose: #bd827f;
+      --rose-dark: #98615f;
+      --line: #eadbd5;
+      --accent: #d9b8ad;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: "DM Sans", sans-serif; line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 44px)); margin: 0 auto; }
+    header {
+      height: 82px; display: flex; align-items: center;
+      border-bottom: 1px solid rgba(152,97,95,.13);
+    }
+    .nav { display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .logo { font-family:"Playfair Display",serif; font-size:27px; letter-spacing:.04em; }
+    .logo span { color:var(--rose-dark); }
+    .navlinks { display:flex; gap:30px; color:var(--muted); font-size:14px; }
+    .navlinks a:hover { color:var(--rose-dark); }
+    .nav-cta, .btn {
+      display:inline-flex; align-items:center; justify-content:center; gap:9px;
+      border-radius:999px; padding:13px 22px; background:var(--rose-dark);
+      color:white; font-size:14px; font-weight:600; transition:.2s;
+      border:1px solid var(--rose-dark); cursor:pointer;
+    }
+    .nav-cta:hover,.btn:hover { background:#7e4f4e; transform:translateY(-1px); }
+    .btn-outline { background:transparent; color:var(--rose-dark); }
+    .btn-outline:hover { color:white; }
+    .hero { padding:74px 0 78px; }
+    .hero-grid { display:grid; grid-template-columns:1.04fr .96fr; gap:64px; align-items:center; }
+    .eyebrow { color:var(--rose-dark); text-transform:uppercase; letter-spacing:.19em; font-size:11px; font-weight:700; }
+    h1,h2,h3 { font-family:"Playfair Display",serif; font-weight:500; line-height:1.12; }
+    h1 { font-size:clamp(48px,6.2vw,76px); margin:18px 0 22px; letter-spacing:-.035em; }
+    h1 em { color:var(--rose-dark); font-style:normal; }
+    .lead { color:var(--muted); font-size:17px; max-width:490px; margin:0 0 30px; }
+    .hero-actions { display:flex; gap:12px; flex-wrap:wrap; }
+    .facts { display:flex; gap:30px; margin-top:42px; padding-top:24px; border-top:1px solid var(--line); }
+    .fact strong { display:block; font-family:"Playfair Display",serif; font-size:26px; font-weight:600; }
+    .fact span { color:var(--muted); font-size:12px; }
+    .hero-art { min-height:510px; position:relative; }
+    .photo-frame {
+      position:absolute; inset:0 30px 20px 30px; border-radius:48% 48% 12px 12px;
+      overflow:hidden; background:
+        linear-gradient(145deg,rgba(60,35,32,.08),rgba(60,35,32,.22)),
+        url("https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1200&q=85") center/cover;
+      box-shadow:0 24px 60px rgba(90,57,51,.13);
+    }
+    .photo-frame:after { content:""; position:absolute; inset:0; border:1px solid rgba(255,255,255,.55); border-radius:inherit; }
+    .floating-note {
+      position:absolute; right:0; bottom:0; background:var(--paper); padding:19px 22px;
+      border-radius:12px; box-shadow:0 12px 35px rgba(70,43,38,.12); max-width:220px;
+    }
+    .floating-note b { font-family:"Playfair Display",serif; font-size:20px; display:block; }
+    .floating-note span { color:var(--muted); font-size:12px; }
+    section { padding:78px 0; }
+    .section-head { text-align:center; max-width:600px; margin:0 auto 42px; }
+    h2 { font-size:clamp(36px,4.4vw,50px); margin:12px 0; }
+    .section-head p { color:var(--muted); margin:0; }
+    .services { background:var(--paper); }
+    .service-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .service-card {
+      background:var(--bg); padding:30px 26px; border:1px solid var(--line);
+      border-radius:14px; min-height:230px; display:flex; flex-direction:column;
+    }
+    .service-num { color:var(--rose); font-family:"Playfair Display",serif; font-size:16px; }
+    .service-card h3 { font-size:27px; margin:22px 0 9px; }
+    .service-card p { color:var(--muted); font-size:14px; margin:0 0 20px; }
+    .price { margin-top:auto; font-size:15px; font-weight:700; color:var(--rose-dark); }
+    .about-grid { display:grid; grid-template-columns:.9fr 1.1fr; gap:70px; align-items:center; }
+    .about-image {
+      min-height:390px; border-radius:12px; background:
+        linear-gradient(0deg,rgba(49,31,29,.12),rgba(49,31,29,.02)),
+        url("https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=1000&q=85") center/cover;
+    }
+    .about-copy h2 { margin:13px 0 20px; }
+    .about-copy p { color:var(--muted); }
+    .checks { list-style:none; padding:8px 0 0; margin:0; display:grid; gap:12px; }
+    .checks li:before { content:"✦"; color:var(--rose-dark); margin-right:12px; }
+    .booking { background:#eadbd5; }
+    .booking-grid { display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center; }
+    .booking h2 { margin:12px 0 18px; }
+    .booking p { color:#705d57; }
+    .contact-card { background:var(--paper); padding:30px; border-radius:14px; }
+    .contact-line { padding:14px 0; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; gap:18px; }
+    .contact-line:last-of-type { border:0; }
+    .contact-line span { color:var(--muted); font-size:14px; }
+    .contact-line strong { text-align:right; font-size:14px; }
+    .socials { display:flex; gap:10px; flex-wrap:wrap; margin-top:22px; }
+    .socials a { border:1px solid var(--line); border-radius:999px; padding:10px 15px; font-size:13px; font-weight:600; }
+    .socials a:hover { background:var(--rose-dark); color:#fff; border-color:var(--rose-dark); }
+    footer { padding:26px 0; color:var(--muted); font-size:12px; }
+    .footer-row { display:flex; justify-content:space-between; gap:20px; }
+
+    .gallery-section { background:var(--paper); }
+    .gallery-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .gallery-tile { position:relative; padding:0; border:0; background:#eadbd5; border-radius:14px; overflow:hidden; cursor:zoom-in; aspect-ratio:4/5; display:block; width:100%; }
+    .gallery-tile img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .35s ease; }
+    .gallery-tile:hover img { transform:scale(1.045); }
+    .gallery-tile:focus-visible { outline:3px solid var(--rose-dark); outline-offset:4px; }
+    .gallery-hint { color:var(--muted); font-size:13px; text-align:center; margin-top:18px; }
+    .lightbox { position:fixed; inset:0; z-index:1000; display:none; align-items:center; justify-content:center; padding:28px; background:rgba(22,16,15,.94); }
+    .lightbox.open { display:flex; }
+    .lightbox-image { max-width:min(92vw,1400px); max-height:86vh; object-fit:contain; user-select:none; touch-action:pan-y pinch-zoom; cursor:zoom-in; transition:transform .2s ease; }
+    .lightbox-image.zoomed { transform:scale(1.7); cursor:zoom-out; }
+    .lightbox-close,.lightbox-prev,.lightbox-next { position:absolute; border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.12); color:#fff; border-radius:50%; width:44px; height:44px; font-size:25px; cursor:pointer; display:grid; place-items:center; }
+    .lightbox-close { top:18px; right:18px; }
+    .lightbox-prev { left:18px; top:50%; transform:translateY(-50%); }
+    .lightbox-next { right:18px; top:50%; transform:translateY(-50%); }
+    .lightbox-count { position:absolute; bottom:18px; left:50%; transform:translateX(-50%); color:#fff; font-size:13px; }
+    @media(max-width:800px) { .gallery-grid { grid-template-columns:repeat(2,1fr); gap:12px; } }
+    @media(max-width:480px) { .gallery-grid { grid-template-columns:repeat(2,1fr); gap:9px; } .lightbox { padding:12px; } .lightbox-prev { left:8px; } .lightbox-next { right:8px; } }
+
+    @media(max-width:800px) {
+      .navlinks { display:none; }
+      .hero { padding:48px 0 55px; }
+      .hero-grid,.about-grid,.booking-grid { grid-template-columns:1fr; gap:36px; }
+      .hero-art { min-height:420px; }
+      .photo-frame { inset:0 18px 15px 18px; }
+      .service-grid { grid-template-columns:1fr; }
+      .service-card { min-height:190px; }
+      section { padding:60px 0; }
+      .about-image { min-height:310px; }
+    }
+    @media(max-width:480px) {
+      .wrap { width:min(100% - 30px,1120px); }
+      header { height:70px; }
+      .logo { font-size:24px; }
+      .nav-cta { padding:10px 15px; font-size:12px; }
+      h1 { font-size:49px; }
+      .lead { font-size:15px; }
+      .facts { gap:18px; }
+      .fact strong { font-size:23px; }
+      .hero-art { min-height:360px; }
+      .floating-note { right:0; padding:14px 16px; }
+      .contact-card { padding:22px; }
+      .footer-row { flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#top">TOM<span>ARA</span></a>
+      <nav class="navlinks" aria-label="Основная навигация">
+        <a href="#services">Услуги и цены</a>
+        <a href="#about">О мастере</a>
+        <a href="#gallery">Галерея работ</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a class="nav-cta" href="tel:+79097736000">Записаться</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Маникюр · Педикюр · Уход</div>
+          <h1>Красота<br>в каждой <em>детали.</em></h1>
+          <p class="lead">Аккуратные ногти, внимание к деталям и забота о вашем комфорте. Томара — мастер с опытом более 20 лет.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#social-links">Записаться онлайн ↗</a>
+            <a class="btn btn-outline" href="#services">Посмотреть цены</a>
+          </div>
+          <div class="facts">
+            <div class="fact"><strong>20+</strong><span>лет опыта</span></div>
+            <div class="fact"><strong>8:00–22:00</strong><span>ежедневно по записи</span></div>
+          </div>
+        </div>
+        <div class="hero-art">
+          <div class="photo-frame" role="img" aria-label="Эстетичный маникюр в нежных оттенках"></div>
+          <div class="floating-note"><b>Ваше время для себя</b><span>Красивый результат начинается с заботы.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <section class="services" id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Прайс-лист</div>
+          <h2>Услуги и цены</h2>
+          <p>Стоимость зависит от объёма и сложности работы. Точную цену можно уточнить при записи.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <span class="service-num">01 / NAILS</span>
+            <h3>Наращивание ногтей</h3>
+            <p>Создание желаемой длины и формы ногтей.</p>
+            <div class="price">от 2 500 до 3 500 ₽</div>
+          </article>
+          <article class="service-card">
+            <span class="service-num">02 / NAILS</span>
+            <h3>Коррекция ногтей</h3>
+            <p>Обновление покрытия и поддержание аккуратной формы.</p>
+            <div class="price">от 1 700 до 2 000 ₽</div>
+          </article>
+          <article class="service-card">
+            <span class="service-num">03 / CARE</span>
+            <h3>Педикюр комбинированный</h3>
+            <p>Уход за стопами и ногтями для ощущения лёгкости и комфорта.</p>
+            <div class="price">от 1 600 до 1 800 ₽</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap about-grid">
+        <div class="about-image" role="img" aria-label="Рабочее место мастера маникюра"></div>
+        <div class="about-copy">
+          <div class="eyebrow">О мастере</div>
+          <h2>Опыт, которому можно доверять.</h2>
+          <p>Меня зовут Томара. Более 20 лет я помогаю заботиться о красоте и ухоженности ногтей. Для меня важны аккуратность, внимательность к пожеланиям и комфорт во время процедуры.</p>
+          <ul class="checks">
+            <li>Более 20 лет опыта работы</li>
+            <li>Наращивание, коррекция и педикюр</li>
+            <li>Удобное время для записи — с 8:00 до 22:00</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="gallery-section" id="gallery">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Портфолио</div>
+          <h2>Галерея работ</h2>
+          <p>Примеры работ Томары. Нажмите на фотографию, чтобы рассмотреть её крупнее.</p>
+        </div>
+        <div class="gallery-grid">
+          <button class="gallery-tile" type="button" aria-label="Открыть фотографию работы 1" data-gallery-image="images/work-01.webp">
+            <img src="images/work-01.webp" alt="Маникюр с глянцевым покрытием глубокого бордового оттенка" loading="lazy">
+          </button>
+        </div>
+        <p class="gallery-hint">Нажмите на фото для увеличения. В просмотре можно переключать снимки.</p>
+      </div>
+    </section>
+
+    <section class="booking" id="contacts">
+      <div class="wrap booking-grid">
+        <div>
+          <div class="eyebrow">Контакты и запись</div>
+          <h2>Буду рада<br>вашей записи.</h2>
+          <p>Выберите удобный способ связи — напишите в мессенджер или позвоните.</p>
+          <a class="btn" href="tel:+79097736000">Позвонить мастеру</a>
+        </div>
+        <div class="contact-card">
+          <div class="contact-line"><span>Мастер</span><strong>Томара</strong></div>
+          <div class="contact-line"><span>Телефон</span><strong><a href="tel:+79097736000">+7 (909) 773-60-00</a></strong></div>
+          <div class="contact-line"><span>График</span><strong>Ежедневно, 8:00–22:00</strong></div>
+          <div class="socials" id="social-links">
+            <a href="https://wa.me/message/C52K7RGZRIY4E1" target="_blank" rel="noopener">WhatsApp ↗</a>
+            <a href="https://t.me/tamara2251" target="_blank" rel="noopener">Telegram ↗</a>
+            <a href="https://www.instagram.com/tomio_mknogti?bqrl=MWpoZHc0NWw1eXJwZA%3D%3D&utm_source=qr" target="_blank" rel="noopener">Instagram ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>© <span id="year"></span> TOMARA — маникюр и педикюр</span>
+      <span>Красота в каждой детали</span>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-modal="true" role="dialog" aria-label="Просмотр фотографии">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Закрыть">×</button>
+    <button class="lightbox-prev" id="lightbox-prev" type="button" aria-label="Предыдущее фото">‹</button>
+    <img class="lightbox-image" id="lightbox-image" src="" alt="">
+    <button class="lightbox-next" id="lightbox-next" type="button" aria-label="Следующее фото">›</button>
+    <div class="lightbox-count" id="lightbox-count"></div>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    (() => {
+      const tiles = Array.from(document.querySelectorAll('[data-gallery-image]'));
+      const lightbox = document.getElementById('lightbox');
+      const photo = document.getElementById('lightbox-image');
+      const count = document.getElementById('lightbox-count');
+      let current = 0;
+      function showPhoto(index) {
+        if (!tiles.length) return;
+        current = (index + tiles.length) % tiles.length;
+        const img = tiles[current].querySelector('img');
+        photo.src = tiles[current].dataset.galleryImage;
+        photo.alt = img ? img.alt : 'Работа мастера Томары';
+        photo.classList.remove('zoomed');
+        count.textContent = (current + 1) + ' / ' + tiles.length;
+      }
+      function openPhoto(index) {
+        showPhoto(index); lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        document.getElementById('lightbox-close').focus();
+      }
+      function closePhoto() {
+        lightbox.classList.remove('open'); document.body.style.overflow = '';
+        photo.classList.remove('zoomed');
+      }
+      tiles.forEach((tile, index) => tile.addEventListener('click', () => openPhoto(index)));
+      document.getElementById('lightbox-close').addEventListener('click', closePhoto);
+      document.getElementById('lightbox-prev').addEventListener('click', () => showPhoto(current - 1));
+      document.getElementById('lightbox-next').addEventListener('click', () => showPhoto(current + 1));
+      photo.addEventListener('click', () => photo.classList.toggle('zoomed'));
+      lightbox.addEventListener('click', event => { if (event.target === lightbox) closePhoto(); });
+      document.addEventListener('keydown', event => {
+        if (!lightbox.classList.contains('open')) return;
+        if (event.key === 'Escape') closePhoto();
+        if (event.key === 'ArrowLeft') showPhoto(current - 1);
+        if (event.key === 'ArrowRight') showPhoto(current + 1);
+      });
+      let touchStartX = 0;
+      photo.addEventListener('touchstart', event => { touchStartX = event.changedTouches[0].screenX; }, {passive:true});
+      photo.addEventListener('touchend', event => {
+        const dx = event.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(dx) > 55 && !photo.classList.contains('zoomed')) showPhoto(current + (dx < 0 ? 1 : -1));
+      }, {passive:true});
+    })();
+  </script>
+
+</body>
+</html>
